@@ -1,32 +1,11 @@
+# Mission ঢাবি – LMS
 
-# Rutab Dry Fruits
+Phase 1: প্রজেক্ট স্ক্যাফোল্ড ও ডিজাইন সিস্টেম।
 
-Premium Dry Fruits E-commerce Website
-
-Welcome to Rutab Dry Fruits — your destination for quality dates and premium dry fruits.
-
-## Getting Started
-
-First, install the dependencies:
-
+## চালানোর নিয়ম
 ```bash
 npm install
+npm run dev      # http://localhost:3000
+npm run build
 ```
-
-Run the development server:
-
-```bash
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) in your browser.
-
-## Technology
-
-- Next.js
-- TypeScript
-- Tailwind CSS
-
-## Project Status
-
-Version 1.0 — Initial Development
+Node 20+ প্রয়োজন। Phase 1-এ কোনো secret লাগে না (`.env.example` দেখুন)।
