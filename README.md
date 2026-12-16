@@ -1,6 +1,6 @@
 # Mission ঢাবি – LMS
 
-Phase 1: স্ক্যাফোল্ড ও ডিজাইন সিস্টেম। Phase 2: ডাটাবেস ও RLS (`supabase/README.md` দেখুন)।
+Phase 1: স্ক্যাফোল্ড। Phase 2: ডাটাবেস ও RLS (`supabase/README.md`)। Phase 3: অথেনটিকেশন (`supabase/AUTH.md`)।
 
 ## চালানোর নিয়ম
 ```bash

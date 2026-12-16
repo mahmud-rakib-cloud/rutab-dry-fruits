@@ -6,7 +6,17 @@ import { Menu, X } from "lucide-react";
 
 type Item = { href: string; label: string };
 
-export function MobileNav({ items }: { items: readonly Item[] }) {
+export function MobileNav({
+  items,
+  loggedIn,
+  homeHref,
+  logoutAction,
+}: {
+  items: readonly Item[];
+  loggedIn: boolean;
+  homeHref: string;
+  logoutAction: () => Promise<void>;
+}) {
   const [open, setOpen] = useState(false);
   return (
     <div className="lg:hidden">
@@ -37,14 +47,25 @@ export function MobileNav({ items }: { items: readonly Item[] }) {
                 </Link>
               </li>
             ))}
-            <li className="flex gap-2 pt-3">
-              <Link href="/login" className="flex-1 rounded-control border border-cream/30 py-2.5 text-center text-cream">
-                লগইন
-              </Link>
-              <Link href="/register" className="flex-1 rounded-control bg-gold py-2.5 text-center font-semibold text-forest">
-                রেজিস্টার
-              </Link>
-            </li>
+            {loggedIn ? (
+              <li className="flex gap-2 pt-3">
+                <Link href={homeHref} onClick={() => setOpen(false)} className="flex-1 rounded-control bg-gold py-2.5 text-center font-semibold text-forest">
+                  ড্যাশবোর্ড
+                </Link>
+                <form action={logoutAction} className="flex-1">
+                  <button type="submit" className="w-full rounded-control border border-cream/30 py-2.5 text-center text-cream">লগআউট</button>
+                </form>
+              </li>
+            ) : (
+              <li className="flex gap-2 pt-3">
+                <Link href="/login" onClick={() => setOpen(false)} className="flex-1 rounded-control border border-cream/30 py-2.5 text-center text-cream">
+                  লগইন
+                </Link>
+                <Link href="/register" onClick={() => setOpen(false)} className="flex-1 rounded-control bg-gold py-2.5 text-center font-semibold text-forest">
+                  রেজিস্টার
+                </Link>
+              </li>
+            )}
           </ul>
         </nav>
       )}
